@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Status - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <h1 class="section-title text-center">Track Report Status</h1>
+                <p class="text-center" style="color: var(--gray-text); margin-bottom: 2rem;">Enter your report ID to view the status of your incident report</p>
+
+                <!-- SEARCH FORM -->
+                <div class="form-container mb-3">
+                    <form id="search-form" method="POST">
+                        <div class="form-group">
+                            <label for="report_id">Report ID *</label>
+                            <input 
+                                type="text" 
+                                id="report_id" 
+                                name="report_id"
+                                placeholder="e.g., CRH-1234567890-ABC123"
+                                required
+                            >
+                            <p style="font-size: 0.85rem; color: var(--gray-text); margin-top: 0.5rem;">
+                                You received this ID when you submitted your incident report
+                            </p>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="homepage.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Back</a>
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Search</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SAMPLE STATUS (displayed after search) -->
+                <div class="status-card mb-3">
+                    <h3>Report Status: CRH-2024010315-XYZ789</h3>
+                    
+                    <!-- PROGRESS TRACKER -->
+                    <div style="margin: 2rem 0;">
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                            <div style="text-align: center;">
+                                <div class="step-number completed" style="margin: 0 auto 0.5rem;">✓</div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text);">Submitted</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div class="step-number completed" style="margin: 0 auto 0.5rem;">✓</div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text);">Received</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div class="step-number active" style="margin: 0 auto 0.5rem;">3</div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text);">Analyzing</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div class="step-number" style="margin: 0 auto 0.5rem;">4</div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text);">Resolved</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATUS DETAILS -->
+                    <div style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Status Updates</h4>
+                        
+                        <div class="status-item completed">
+                            <div class="status-indicator"></div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Submitted</p>
+                                <p style="font-size: 0.9rem; color: var(--gray-text);">Jan 3, 2024 at 3:45 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="status-item completed">
+                            <div class="status-indicator"></div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Received</p>
+                                <p style="font-size: 0.9rem; color: var(--gray-text);">Jan 3, 2024 at 3:47 PM - Incident data validated and confirmed</p>
+                            </div>
+                        </div>
+
+                        <div class="status-item pending">
+                            <div class="status-indicator"></div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Analysis in Progress</p>
+                                <p style="font-size: 0.9rem; color: var(--gray-text);">Started Jan 3, 2024 at 4:00 PM - Our security team is reviewing your incident</p>
+                            </div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-indicator" style="background-color: #D1D5DB;"></div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Resolution Report</p>
+                                <p style="font-size: 0.9rem; color: var(--gray-text);">Pending - A detailed report will be sent to your email when complete</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL INFO -->
+                <div style="padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue);">
+                    <h4 style="margin-bottom: 0.5rem;">📬 What's Next?</h4>
+                    <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Our security team will analyze your incident within 24 hours</li>
+                        <li>You'll receive email updates at each stage of the process</li>
+                        <li>A detailed analysis report will be sent upon completion</li>
+                        <li>Live chat support is available if you have questions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <!-- PROGRESS INDICATOR -->
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step">
+                            <div class="step-number completed">1</div>
+                            <span class="step-label">Incident Type</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number completed">2</div>
+                            <span class="step-label">Evidence</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number completed">3</div>
+                            <span class="step-label">Confirm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUCCESS CONFIRMATION -->
+                <div class="confirmation-box mt-3">
+                    <div class="success-icon">✓</div>
+                    <h2>Report Successfully Submitted!</h2>
+                    <p>Your incident report has been received and is now being processed by our security team.</p>
+
+                    <div style="margin: 2rem 0;">
+                        <p style="color: var(--gray-text); font-size: 0.9rem; margin-bottom: 0.5rem;">Your Report ID</p>
+                        <div class="report-id">
+                            CRH-<span class="mock-report-id">2024010315-ABC789</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--gray-text); text-align: center; margin-top: 0.5rem;">
+                            Save this ID to track your report status
+                        </p>
+                    </div>
+
+                    <button onclick="copyToClipboard()" class="btn btn-primary" style="margin-bottom: 1rem;">Copy Report ID</button>
+                </div>
+
+                <!-- NEXT STEPS -->
+                <div class="card mt-3">
+                    <h3>📋 Next Steps</h3>
+                    <ul style="color: var(--gray-text); font-size: 0.95rem; line-height: 2;">
+                        <li>✓ Check your email for a confirmation message</li>
+                        <li>✓ Your report ID has been sent to your registered email address</li>
+                        <li>✓ Our security team will analyze your incident within 24 hours</li>
+                        <li>✓ You'll receive status updates via email as we progress</li>
+                        <li>✓ A detailed analysis report will be provided upon completion</li>
+                    </ul>
+                </div>
+
+                <!-- IMPORTANT NOTES -->
+                <div style="padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue); margin-top: 1.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">💡 Important Information</h4>
+                    <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Do not delete this confirmation. You'll need your Report ID to track progress.</li>
+                        <li>For urgent matters, call our emergency hotline: 1-300-CYBER-911</li>
+                        <li>All information is handled with strict confidentiality</li>
+                        <li>Live chat support is available 24/7 for questions</li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT SUPPORT -->
+                <div style="text-align: center; margin-top: 2.5rem; padding: 2rem; background-color: var(--white); border-radius: 0.75rem; border: 1px solid var(--border-color);">
+                    <h4 style="margin-bottom: 1rem;">Need Immediate Assistance?</h4>
+                    <p style="color: var(--gray-text); margin-bottom: 1.5rem;">Our security experts are available 24/7</p>
+                    <button class="btn btn-primary" style="margin-right: 1rem;">💬 Start Chat</button>
+                    <a href="track_status.html" class="btn btn-secondary">Check Status</a>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="homepage.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Go to Homepage</a>
+                    <a href="track_status.html" class="btn btn-primary" style="flex: 1; text-align: center;">Track Status</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function copyToClipboard() {
+            const reportId = document.querySelector('.mock-report-id').textContent;
+            const fullId = 'CRH-' + reportId;
+            navigator.clipboard.writeText(fullId);
+            
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Copied!';
+            btn.style.backgroundColor = 'var(--success-green)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.backgroundColor = 'var(--primary-blue)';
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress(3);
+        });
+    </script>
+</body>
+</html>

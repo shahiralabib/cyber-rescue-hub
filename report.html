@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <!-- PROGRESS INDICATOR -->
+                <div class="progress-container">
+                    <h1 class="section-title text-center">Report Cyber Incident</h1>
+                    <div class="progress-steps">
+                        <div class="step">
+                            <div class="step-number active">1</div>
+                            <span class="step-label">Incident Type</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <span class="step-label">Evidence</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <span class="step-label">Confirm</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--gray-text); font-size: 0.95rem;">Step 1 of 3</p>
+                </div>
+
+                <!-- FORM SECTION -->
+                <div class="form-container mt-3">
+                    <form id="incident-form" method="POST">
+                        <!-- INCIDENT TYPE -->
+                        <div class="form-group">
+                            <label for="incident_type">Select Incident Type *</label>
+                            <select id="incident_type" name="incident_type" required>
+                                <option value="">Choose an incident type...</option>
+                                <option value="phishing">Phishing & Social Engineering</option>
+                                <option value="malware">Malware & Ransomware</option>
+                                <option value="breach">Data Breach</option>
+                                <option value="network">Network Attack</option>
+                                <option value="scam">Online Scam</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="form-group">
+                            <label for="description">Incident Description *</label>
+                            <textarea 
+                                id="description" 
+                                name="description" 
+                                placeholder="Please describe the incident in detail. Include what happened, when it occurred, and who was affected..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- AFFECTED SYSTEMS -->
+                        <div class="form-group">
+                            <label for="affected_systems">Affected Systems or Individuals</label>
+                            <textarea 
+                                id="affected_systems" 
+                                name="affected_systems" 
+                                placeholder="List the systems, departments, or individuals affected by this incident..."
+                            ></textarea>
+                        </div>
+
+                        <!-- REPORTER EMAIL -->
+                        <div class="form-group">
+                            <label for="reporter_email">Your Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="reporter_email" 
+                                name="reporter_email"
+                                placeholder="your.email@company.com"
+                                required
+                            >
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <a href="homepage.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Cancel</a>
+                            <a href="upload_evidence.html" class="btn btn-primary" style="flex: 1; text-align: center;">Continue</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ADDITIONAL INFO -->
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue);">
+                    <h4 style="margin-bottom: 0.5rem;">📋 Need Help Describing Your Incident?</h4>
+                    <p style="color: var(--gray-text); font-size: 0.9rem; margin-bottom: 0.5rem;">Include details such as:</p>
+                    <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
+                        <li>When the incident was discovered</li>
+                        <li>How you became aware of it</li>
+                        <li>What systems or data were affected</li>
+                        <li>Any communications received related to the incident</li>
+                        <li>Actions already taken</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress(1);
+        });
+    </script>
+</body>
+</html>

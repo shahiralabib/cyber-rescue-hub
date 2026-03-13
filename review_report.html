@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Report - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <h1 class="section-title text-center">Review Your Report</h1>
+                <p class="text-center" style="color: var(--gray-text); margin-bottom: 2rem;">Please review the information below before submitting</p>
+
+                <!-- REVIEW CARDS -->
+                <div class="status-card mb-3">
+                    <h3>Incident Information</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="margin-bottom: 1rem;"><strong>Incident Type:</strong> <span style="color: var(--gray-text);">Phishing</span></p>
+                        <p style="margin-bottom: 1rem;"><strong>Date:</strong> <span style="color: var(--gray-text);">2024-03-07</span></p>
+                        <p style="margin-bottom: 1rem;"><strong>Platform:</strong> <span style="color: var(--gray-text);">company.com</span></p>
+                        <p><strong>Description:</strong></p>
+                        <p style="color: var(--gray-text); padding: 1rem; background-color: var(--light-bg); border-radius: 0.5rem; margin-top: 0.5rem; font-size: 0.9rem;">
+                            Received a suspicious email claiming to be from IT department requesting password reset. Email header shows different origin domain.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- EVIDENCE REVIEW -->
+                <div class="status-card mb-3">
+                    <h3>Uploaded Evidence</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="margin-bottom: 1rem;"><strong>Files:</strong></p>
+                        <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
+                            <li>✓ screenshot-email.png (2.3 MB)</li>
+                            <li>✓ email-header.txt (512 KB)</li>
+                            <li>✓ full-email-text.txt (1.8 MB)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Contact Information</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="margin-bottom: 1rem;"><strong>Primary Email:</strong> <span style="color: var(--gray-text);">reporter@company.com</span></p>
+                        <p style="margin-bottom: 1rem;"><strong>Alternate Email:</strong> <span style="color: var(--gray-text);">personal@email.com</span></p>
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <a href="additional_info.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Edit Report</a>
+                    <a href="confirmation.html" class="btn btn-primary" style="flex: 1; text-align: center;">Submit Report</a>
+                </div>
+
+                <!-- INFO NOTE -->
+                <div style="padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue);">
+                    <p style="color: var(--gray-text); font-size: 0.9rem;">
+                        <strong>Note:</strong> Once submitted, you will receive a report ID. Keep this ID to track your report status. You can view and update your report for 30 days.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

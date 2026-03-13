@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Additional Information - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <!-- PROGRESS INDICATOR -->
+                <div class="progress-container">
+                    <h1 class="section-title text-center">Additional Information</h1>
+                    <div class="progress-steps">
+                        <div class="step">
+                            <div class="step-number completed">1</div>
+                            <span class="step-label">Incident Type</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number completed">2</div>
+                            <span class="step-label">Evidence</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number active">3</div>
+                            <span class="step-label">Details</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--gray-text); font-size: 0.95rem;">Step 3 of 3</p>
+                </div>
+
+                <!-- FORM SECTION -->
+                <div class="form-container mt-3">
+                    <form id="additional-form" method="POST">
+                        <!-- DATE OF INCIDENT -->
+                        <div class="form-group">
+                            <label for="incident_date">Date of Incident</label>
+                            <input 
+                                type="date" 
+                                id="incident_date" 
+                                name="incident_date"
+                                required
+                            >
+                        </div>
+
+                        <!-- PLATFORM/WEBSITE -->
+                        <div class="form-group">
+                            <label for="platform">Platform or Website Involved</label>
+                            <input 
+                                type="text" 
+                                id="platform" 
+                                name="platform"
+                                placeholder="e.g., company.com, email account, mobile app..."
+                            >
+                        </div>
+
+                        <!-- CONTACT EMAIL -->
+                        <div class="form-group">
+                            <label for="contact_email">Contact Email (Optional)</label>
+                            <input 
+                                type="email" 
+                                id="contact_email" 
+                                name="contact_email"
+                                placeholder="alternative.email@example.com"
+                            >
+                        </div>
+
+                        <!-- ADDITIONAL NOTES -->
+                        <div class="form-group">
+                            <label for="additional_notes">Additional Notes</label>
+                            <textarea 
+                                id="additional_notes" 
+                                name="additional_notes"
+                                placeholder="Any additional information you'd like to provide..."
+                            ></textarea>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="upload_evidence.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Back</a>
+                            <a href="review_report.html" class="btn btn-primary" style="flex: 1; text-align: center;">Continue</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress(3);
+        });
+    </script>
+</body>
+</html>
