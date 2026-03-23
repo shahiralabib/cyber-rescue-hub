@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            height: calc(100vh - 140px);
+            gap: 0;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-blue), #1e40af);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-agent {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-agent-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .chat-agent-status {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .chat-agent-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background-color: #F8FAFC;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .message.user-message {
+            justify-content: flex-end;
+        }
+
+        .message.agent-message {
+            justify-content: flex-start;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.85rem 1.25rem;
+            border-radius: 0.75rem;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .user-message .message-bubble {
+            background: linear-gradient(135deg, var(--primary-blue), #1e40af);
+            color: var(--white);
+            border-bottom-right-radius: 0.25rem;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .agent-message .message-bubble {
+            background: var(--white);
+            color: var(--dark-navy);
+            border: 1px solid var(--border-color);
+            border-bottom-left-radius: 0.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-top: 0.25rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-text);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-10px);
+            }
+        }
+
+        .chat-input-area {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .chat-send-btn {
+            padding: 0.85rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), #1e40af);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .suggested-options {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .suggested-btn {
+            padding: 0.75rem 1rem;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: var(--dark-navy);
+        }
+
+        .suggested-btn:hover {
+            background: #E0EAFF;
+            border-color: var(--primary-blue);
+            transform: translateX(4px);
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray-text);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                height: auto;
+                max-width: 100%;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                top: 0;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .chat-messages {
+                height: calc(100vh - 220px);
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body style="background: var(--light-bg);">
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li class="user-menu-container">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p class="user-email">user@example.com</p>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+                        <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CHAT INTERFACE -->
+    <div class="chat-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-agent-avatar">🤖</div>
+                <div class="chat-agent">
+                    <div class="chat-agent-name">Cyber Support Agent</div>
+                    <div class="chat-agent-status">Usually replies in seconds</div>
+                </div>
+            </div>
+            <button class="chat-close-btn" onclick="closeChat()">✕</button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="empty-state">
+                <div class="empty-state-icon">💬</div>
+                <h3>Ready to help!</h3>
+                <p>How can we assist you with your cybersecurity incident?</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div id="suggestedOptions" class="suggested-options">
+                <button class="suggested-btn" onclick="suggestOption('How do I report an incident?')">How do I report an incident?</button>
+                <button class="suggested-btn" onclick="suggestOption('What information do you need?')">What information do you need?</button>
+                <button class="suggested-btn" onclick="suggestOption('How long does an investigation take?')">How long does an investigation take?</button>
+                <button class="suggested-btn" onclick="suggestOption('Is my data secure?')">Is my data secure?</button>
+            </div>
+            <form class="chat-form" onsubmit="sendMessage(event)">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="chat-send-btn" id="sendBtn">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Chat system
+        let messageCount = 0;
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const suggestedOptions = document.getElementById('suggestedOptions');
+
+        // Automated responses based on keywords
+        const responses = {
+            report: {
+                keywords: ['report', 'how to report', 'incident', 'file'],
+                response: 'To report an incident, navigate to the "Report Incident" section in the main menu. You\'ll need to provide details about the cyber incident including the type, date, and affected systems. Our team will review it within 24 hours.'
+            },
+            information: {
+                keywords: ['information', 'need', 'require', 'what do you'],
+                response: 'We typically need: (1) Detailed description of the incident, (2) Date and time it occurred, (3) Affected systems or data, (4) Any suspicious activity noticed, (5) Screenshots or evidence if available. The more details you provide, the better we can assist.'
+            },
+            timeline: {
+                keywords: ['how long', 'timeline', 'investigation', 'time', 'days', 'hours'],
+                response: 'Investigation timelines vary based on complexity. Simple cases: 2-3 days. Moderate cases: 5-7 days. Complex investigations: 2-3 weeks. We\'ll keep you updated on progress through your dashboard.'
+            },
+            security: {
+                keywords: ['secure', 'secure', 'data secure', 'encryption', 'protect'],
+                response: 'Yes! All reported data is encrypted and stored securely. We comply with industry standards (ISO 27001, GDPR, HIPAA). Your information is accessed only by authorized investigators. You can review our security details in the Reports section.'
+            },
+            track: {
+                keywords: ['track', 'status', 'progress', 'update', 'notification'],
+                response: 'You can track your incident status anytime in the "Track Status" section. We also send email notifications for important updates. Check your profile settings to customize notification preferences.'
+            },
+            contact: {
+                keywords: ['contact', 'phone', 'call', 'email', 'reach', 'support'],
+                response: 'You can reach us via: Email: support@cyberrescuehub.com, Phone: 1-800-CYBER-911, Chat: Available 24/7 (this chat!). Response time: Under 5 minutes for critical incidents.'
+            },
+            help: {
+                keywords: ['help', 'assist', 'need', 'issue', 'problem'],
+                response: 'I\'m here to help! You can: (1) Report a new incident, (2) Track existing reports, (3) Ask about our services, (4) Update your profile settings. What would you like to do?'
+            },
+            default: {
+                response: 'Thank you for your question. Based on your inquiry, I recommend visiting our Support page or our detailed FAQ. If you need immediate assistance, please report it as an incident. Is there anything else I can help with?'
+            }
+        };
+
+        function sendMessage(e) {
+            e.preventDefault();
+            
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+
+            // Clear suggested options after first message
+            if (messageCount === 1) {
+                suggestedOptions.style.display = 'none';
+            }
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Generate and show agent response
+            setTimeout(() => {
+                removeTypingIndicator();
+                const agentResponse = generateResponse(message);
+                addMessage(agentResponse, 'agent');
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function addMessage(text, type) {
+            messageCount++;
+            
+            if (messageCount === 1) {
+                chatMessages.innerHTML = '';
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+            messageDiv.innerHTML = `
+                <div>
+                    <div class="message-bubble">${escapeHtml(text)}</div>
+                    <div class="message-time">${timeStr}</div>
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message agent-message';
+            messageDiv.id = 'typingIndicator';
+            messageDiv.innerHTML = `
+                <div>
+                    <div class="message-bubble">
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function generateResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+
+            for (const [key, data] of Object.entries(responses)) {
+                if (key === 'default') continue;
+                
+                if (data.keywords && data.keywords.some(keyword => message.includes(keyword))) {
+                    return data.response;
+                }
+            }
+
+            return responses.default.response;
+        }
+
+        function suggestOption(option) {
+            chatInput.value = option;
+            chatInput.focus();
+        }
+
+        function closeChat() {
+            if (confirm('Close the chat? You can reopen it from the Support page.')) {
+                window.location.href = 'support.html';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserMenu();
+            chatInput.focus();
+            
+            // Add welcome message
+            setTimeout(() => {
+                addMessage('Hello! 👋 Welcome to Cyber Rescue Hub support. How can I assist you today?', 'agent');
+            }, 500);
+        });
+
+        // Allow Enter key to send
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>

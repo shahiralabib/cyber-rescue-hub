@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .settings-sidebar {
+            background: var(--white);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .settings-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .settings-nav li {
+            margin: 0;
+        }
+
+        .settings-nav button {
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            border: none;
+            background: none;
+            text-align: left;
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .settings-nav button::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--primary-blue);
+            border-radius: 3px;
+            transition: height 0.3s ease;
+        }
+
+        .settings-nav button:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+        }
+
+        .settings-nav button.active {
+            color: var(--primary-blue);
+            background-color: #E0EAFF;
+            font-weight: 600;
+        }
+
+        .settings-nav button.active::before {
+            height: 24px;
+        }
+
+        .settings-content {
+            background: var(--white);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-navy);
+        }
+
+        .settings-group {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .settings-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--light-bg);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .settings-option:hover {
+            background-color: #F0F4FF;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .settings-option:last-child {
+            margin-bottom: 0;
+        }
+
+        .settings-option-label {
+            flex: 1;
+        }
+
+        .settings-option-label p {
+            margin: 0 0 0.25rem 0;
+            font-weight: 600;
+            color: var(--dark-navy);
+        }
+
+        .settings-option-label span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            margin-top: 0.25rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background-color: #CBD5E1;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background-color: var(--success-green);
+        }
+
+        .toggle-switch::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: var(--white);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s ease;
+        }
+
+        .toggle-switch.active::before {
+            left: 26px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-navy);
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .danger-zone {
+            padding: 1.5rem;
+            border: 2px solid var(--danger-red);
+            border-radius: 0.75rem;
+            background-color: #FEE2E2;
+            margin-top: 2rem;
+        }
+
+        .danger-zone h3 {
+            color: var(--danger-red);
+            margin-bottom: 1rem;
+        }
+
+        .danger-zone p {
+            color: var(--gray-text);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-red);
+            color: var(--white);
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #DC2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .success-message {
+            padding: 1rem;
+            background-color: #DCFCE7;
+            border: 1px solid #BBF7D0;
+            color: #16A34A;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideInUp 0.4s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .settings-nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+                margin: -1rem;
+                padding: 1rem;
+            }
+
+            .settings-nav button {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li class="user-menu-container">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p class="user-email">user@example.com</p>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+                        <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <h1 class="section-title text-center">Settings</h1>
+
+                <div class="settings-container">
+                    <!-- SIDEBAR NAVIGATION -->
+                    <aside class="settings-sidebar">
+                        <ul class="settings-nav">
+                            <li>
+                                <button class="settings-tab-btn active" data-tab="account">
+                                    👤 Account
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-tab-btn" data-tab="notifications">
+                                    🔔 Notifications
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-tab-btn" data-tab="privacy">
+                                    🔒 Privacy
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-tab-btn" data-tab="appearance">
+                                    🎨 Appearance
+                                </button>
+                            </li>
+                        </ul>
+                    </aside>
+
+                    <!-- MAIN CONTENT -->
+                    <div class="settings-content">
+                        <div class="success-message" id="successMessage">
+                            ✓ Settings saved successfully!
+                        </div>
+
+                        <!-- ACCOUNT SETTINGS -->
+                        <div class="settings-section active" id="account-section">
+                            <h2>Account Settings</h2>
+                            
+                            <div class="settings-group">
+                                <h3>Change Password</h3>
+                                <div class="input-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" placeholder="Enter your current password">
+                                </div>
+                                <div class="input-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="input-group">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                                </div>
+                                <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Two-Factor Authentication</h3>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Enable 2FA</p>
+                                        <span>Add an extra layer of security to your account</span>
+                                    </div>
+                                    <div class="toggle-switch" id="twoFactorToggle" onclick="toggle2FA()"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Email & Phone</h3>
+                                <div class="input-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" placeholder="your.email@company.com">
+                                </div>
+                                <div class="input-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                                </div>
+                                <button class="btn btn-primary" onclick="updateAccountInfo()">Save Changes</button>
+                            </div>
+                        </div>
+
+                        <!-- NOTIFICATION SETTINGS -->
+                        <div class="settings-section" id="notifications-section">
+                            <h2>Notification Settings</h2>
+
+                            <div class="settings-group">
+                                <h3>Email Notifications</h3>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Report Updates</p>
+                                        <span>Get notified when your incident report is updated</span>
+                                    </div>
+                                    <div class="toggle-switch active" id="reportUpdatesToggle" onclick="toggleNotification(this)"></div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Weekly Digest</p>
+                                        <span>Receive a weekly summary of your activities</span>
+                                    </div>
+                                    <div class="toggle-switch active" id="weeklyDigestToggle" onclick="toggleNotification(this)"></div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Security Alerts</p>
+                                        <span>Get notified of suspicious activities on your account</span>
+                                    </div>
+                                    <div class="toggle-switch active" id="securityAlertsToggle" onclick="toggleNotification(this)"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Notification Frequency</h3>
+                                <div class="input-group">
+                                    <label for="notificationFrequency">How often would you like to receive notifications?</label>
+                                    <select id="notificationFrequency">
+                                        <option value="instant">Instant</option>
+                                        <option value="daily" selected>Daily Digest</option>
+                                        <option value="weekly">Weekly</option>
+                                        <option value="never">Never</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" onclick="saveNotificationSettings()">Save Preferences</button>
+                            </div>
+                        </div>
+
+                        <!-- PRIVACY SETTINGS -->
+                        <div class="settings-section" id="privacy-section">
+                            <h2>Privacy Settings</h2>
+
+                            <div class="settings-group">
+                                <h3>Profile Visibility</h3>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Public Profile</p>
+                                        <span>Allow others to view your profile information</span>
+                                    </div>
+                                    <div class="toggle-switch" id="publicProfileToggle" onclick="togglePrivacy(this)"></div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Show Activity Status</p>
+                                        <span>Let others see when you are online</span>
+                                    </div>
+                                    <div class="toggle-switch" id="activityStatusToggle" onclick="togglePrivacy(this)"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Data & Analytics</h3>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Allow Analytics</p>
+                                        <span>Help us improve by sharing usage data (anonymized)</span>
+                                    </div>
+                                    <div class="toggle-switch active" id="analyticsToggle" onclick="togglePrivacy(this)"></div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Marketing Communications</p>
+                                        <span>Receive updates about new features and offerings</span>
+                                    </div>
+                                    <div class="toggle-switch" id="marketingToggle" onclick="togglePrivacy(this)"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Third-Party Access</h3>
+                                <button class="btn btn-secondary" style="margin-right: 1rem;">View Connected Apps</button>
+                                <button class="btn btn-secondary">Manage Permissions</button>
+                            </div>
+                        </div>
+
+                        <!-- APPEARANCE SETTINGS -->
+                        <div class="settings-section" id="appearance-section">
+                            <h2>Appearance Settings</h2>
+
+                            <div class="settings-group">
+                                <h3>Theme</h3>
+                                <div class="input-group">
+                                    <label for="theme">Select Theme</label>
+                                    <select id="theme">
+                                        <option value="light" selected>Light Mode</option>
+                                        <option value="dark">Dark Mode</option>
+                                        <option value="auto">Auto (System)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>UI Preferences</h3>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Compact View</p>
+                                        <span>Reduce spacing for a more compact interface</span>
+                                    </div>
+                                    <div class="toggle-switch" id="compactViewToggle" onclick="toggleAppearance(this)"></div>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-label">
+                                        <p>Animations</p>
+                                        <span>Enable smooth transitions and animations</span>
+                                    </div>
+                                    <div class="toggle-switch active" id="animationsToggle" onclick="toggleAppearance(this)"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3>Font Size</h3>
+                                <div class="input-group">
+                                    <label for="fontSize">Choose Font Size</label>
+                                    <select id="fontSize">
+                                        <option value="small">Small</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="large">Large</option>
+                                        <option value="extra-large">Extra Large</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" onclick="saveAppearanceSettings()">Apply Changes</button>
+                            </div>
+                        </div>
+
+                        <!-- DANGER ZONE -->
+                        <div class="danger-zone">
+                            <h3>⚠️ Danger Zone</h3>
+                            <p>Irreversible and destructive actions</p>
+                            <button class="btn-danger" onclick="deleteAccount()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Product</h4>
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="security.html">Security</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="blog.html">Blog</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+                <a href="support.html">Contact</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="compliance.html">Compliance</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub. All rights reserved. | Protecting organizations from cyber threats</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Hide all sections
+                document.querySelectorAll('.settings-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Remove active from all buttons
+                document.querySelectorAll('.settings-tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Show selected section and mark button as active
+                document.getElementById(tabName + '-section').classList.add('active');
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize user menu
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserMenu();
+            
+            // Load user email
+            const userSession = sessionStorage.getItem('userSession');
+            if (userSession) {
+                const user = JSON.parse(userSession);
+                document.getElementById('email').value = user.email;
+            }
+        });
+
+        // Settings Functions
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            if (!current || !newPass || !confirm) {
+                alert('Please fill in all password fields');
+                return;
+            }
+            
+            if (newPass !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (newPass.length < 8) {
+                alert('Password must be at least 8 characters');
+                return;
+            }
+            
+            showSuccessMessage('Password changed successfully!');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function toggle2FA() {
+            const toggle = document.getElementById('twoFactorToggle');
+            toggle.classList.toggle('active');
+            showSuccessMessage('Two-factor authentication ' + (toggle.classList.contains('active') ? 'enabled' : 'disabled'));
+        }
+
+        function updateAccountInfo() {
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!email) {
+                alert('Please enter an email address');
+                return;
+            }
+            
+            showSuccessMessage('Account information updated!');
+        }
+
+        function toggleNotification(element) {
+            element.classList.toggle('active');
+        }
+
+        function saveNotificationSettings() {
+            showSuccessMessage('Notification preferences saved!');
+        }
+
+        function togglePrivacy(element) {
+            element.classList.toggle('active');
+        }
+
+        function toggleAppearance(element) {
+            element.classList.toggle('active');
+        }
+
+        function saveAppearanceSettings() {
+            showSuccessMessage('Appearance settings applied!');
+        }
+
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                if (confirm('This will permanently delete all your data. Type DELETE to confirm:')) {
+                    const response = prompt('Type DELETE to confirm account deletion:');
+                    if (response === 'DELETE') {
+                        sessionStorage.removeItem('userSession');
+                        window.location.href = 'login.html';
+                    }
+                }
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const msg = document.getElementById('successMessage');
+            msg.textContent = message;
+            msg.classList.add('show');
+            
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

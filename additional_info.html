@@ -7,12 +7,28 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
     <!-- NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
             <ul>
-                <li><a href="homepage.html">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="report_incident.html">Report</a></li>
                 <li><a href="track_status.html">Track Status</a></li>
                 <li><a href="support.html">Support</a></li>
@@ -105,23 +121,32 @@
     <footer>
         <div class="container">
             <div>
+                <h4>Product</h4>
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="security.html">Security</a>
+            </div>
+            <div>
                 <h4>Company</h4>
-                <a href="#">About Us</a>
-                <a href="#">Contact</a>
+                <a href="about.html">About Us</a>
+                <a href="blog.html">Blog</a>
+                <a href="careers.html">Careers</a>
             </div>
             <div>
                 <h4>Support</h4>
                 <a href="support.html">Help Center</a>
                 <a href="support.html">FAQ</a>
+                <a href="support.html">Contact</a>
             </div>
             <div>
                 <h4>Legal</h4>
-                <a href="#">Privacy</a>
-                <a href="#">Terms</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="compliance.html">Compliance</a>
             </div>
         </div>
         <div class="footer-divider">
-            <p>&copy; 2024 Cyber Rescue Hub</p>
+            <p>&copy; 2024 Cyber Rescue Hub. All rights reserved. | Protecting organizations from cyber threats</p>
         </div>
     </footer>
 

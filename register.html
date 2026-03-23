@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem 2.5rem;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .login-header .logo span {
+            color: var(--dark-navy);
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            margin: 1rem 0 0.5rem 0;
+            color: var(--dark-navy);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-header p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: var(--light-bg);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background-color: var(--white);
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--gray-text);
+            opacity: 0.7;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .password-requirements {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .password-requirements h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--dark-navy);
+            font-size: 0.9rem;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            margin: 0.3rem 0;
+            color: var(--gray-text);
+        }
+
+        .requirement-item.met {
+            color: var(--success-green);
+        }
+
+        .requirement-icon {
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .terms-checkbox input {
+            width: auto;
+            margin-right: 0.75rem;
+            margin-top: 0.2rem;
+            cursor: pointer;
+        }
+
+        .terms-checkbox label {
+            margin: 0;
+            color: var(--gray-text);
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .terms-checkbox a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1D4ED8 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .register-button:active {
+            transform: translateY(0);
+        }
+
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        .signin-link {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .signin-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .signin-link a:hover {
+            color: #1d4ed8;
+        }
+
+        .error-message {
+            background-color: #FEE2E2;
+            border: 1px solid #FECACA;
+            color: #DC2626;
+            padding: 0.85rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+            animation: shake 0.3s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background-color: #DCFCE7;
+            border: 1px solid #BBF7D0;
+            color: #16A34A;
+            padding: 0.85rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
+                <h1>Create Account</h1>
+                <p>Join Cyber Rescue Hub today</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="registerForm" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            placeholder="John"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            placeholder="Doe"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@company.com"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company/Organization</label>
+                    <input 
+                        type="text" 
+                        id="company" 
+                        name="company" 
+                        placeholder="Your company name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="••••••••"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="••••••••"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="password-requirements">
+                    <h4>Password Requirements:</h4>
+                    <div class="requirement-item" id="req-length">
+                        <span class="requirement-icon">○</span>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement-item" id="req-upper">
+                        <span class="requirement-icon">○</span>
+                        <span>At least one uppercase letter</span>
+                    </div>
+                    <div class="requirement-item" id="req-lower">
+                        <span class="requirement-icon">○</span>
+                        <span>At least one lowercase letter</span>
+                    </div>
+                    <div class="requirement-item" id="req-number">
+                        <span class="requirement-icon">○</span>
+                        <span>At least one number</span>
+                    </div>
+                </div>
+
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+
+                <button type="submit" class="register-button">Create Account</button>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <p class="signin-link">
+                Already have an account? <a href="login.html">Sign in here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        function checkAuthentication() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (userSession) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+
+            const registerForm = document.getElementById('registerForm');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+
+            // Password strength validation on input
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+
+                document.getElementById('req-length').classList.toggle('met', password.length >= 8);
+                document.getElementById('req-upper').classList.toggle('met', /[A-Z]/.test(password));
+                document.getElementById('req-lower').classList.toggle('met', /[a-z]/.test(password));
+                document.getElementById('req-number').classList.toggle('met', /[0-9]/.test(password));
+            });
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const terms = document.getElementById('terms').checked;
+
+                // Clear previous messages
+                errorMessage.classList.remove('show');
+                successMessage.classList.remove('show');
+                errorMessage.textContent = '';
+
+                // Validation
+                if (!firstName || !lastName) {
+                    errorMessage.textContent = 'Please enter your first and last name';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                if (!email || !email.includes('@')) {
+                    errorMessage.textContent = 'Please enter a valid email address';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                if (password.length < 8) {
+                    errorMessage.textContent = 'Password must be at least 8 characters';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+                    errorMessage.textContent = 'Password must contain uppercase, lowercase, and numbers';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    errorMessage.textContent = 'Passwords do not match';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                if (!terms) {
+                    errorMessage.textContent = 'You must agree to the Terms of Service';
+                    errorMessage.classList.add('show');
+                    return;
+                }
+
+                // Registration successful
+                successMessage.textContent = 'Account created successfully! Logging you in...';
+                successMessage.classList.add('show');
+
+                // Create session
+                const userSession = {
+                    email: email,
+                    name: firstName + ' ' + lastName,
+                    loginTime: new Date().toISOString()
+                };
+
+                sessionStorage.setItem('userSession', JSON.stringify(userSession));
+
+                // Redirect after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

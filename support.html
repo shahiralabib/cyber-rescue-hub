@@ -7,12 +7,28 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
     <!-- NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
             <ul>
-                <li><a href="homepage.html">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="report_incident.html">Report</a></li>
                 <li><a href="track_status.html">Track Status</a></li>
                 <li><a href="support.html" class="nav-btn">Support</a></li>
@@ -40,7 +56,7 @@
                         <p style="color: var(--gray-text); font-size: 0.9rem; margin: 1.5rem 0; line-height: 1.6;">
                             Available 24/7 • Average response: 2 minutes<br>Ask us anything about incident reporting and cybersecurity
                         </p>
-                        <button class="btn btn-primary" style="margin-top: 1rem;">Start Chat</button>
+                        <a href="live-chat.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Start Chat</a>
                     </div>
                 </div>
             </div>
@@ -146,7 +162,7 @@
                             Phone: 1-300-CYBER-911<br>
                             Available 24/7
                         </p>
-                        <a href="homepage.html" class="btn btn-primary" style="margin-top: 1rem;">Return Home</a>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 1rem;">Return Home</a>
                     </div>
                 </div>
             </div>

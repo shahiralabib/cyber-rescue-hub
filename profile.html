@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Cyber Rescue Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="report_incident.html" class="nav-btn">Report Incident</a></li>
+                <li class="user-menu-container">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p class="user-email">user@example.com</p>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+                        <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h1 class="section-title text-center">My Profile</h1>
+
+                    <!-- PROFILE CARD -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">👤</div>
+                            <h2 id="profileName">John Doe</h2>
+                            <p style="color: var(--gray-text); margin: 0.5rem 0;" id="profileEmail">john@example.com</p>
+                            <p style="color: var(--gray-text); font-size: 0.9rem; margin: 0;">Email verified ✓</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                            <div style="padding: 1rem; background-color: var(--light-bg); border-radius: 0.5rem; text-align: center;">
+                                <p style="color: var(--gray-text); margin: 0 0 0.5rem 0; font-size: 0.9rem;">Total Reports</p>
+                                <p style="color: var(--primary-blue); font-size: 1.8rem; font-weight: 700; margin: 0;" id="totalReports">0</p>
+                            </div>
+                            <div style="padding: 1rem; background-color: var(--light-bg); border-radius: 0.5rem; text-align: center;">
+                                <p style="color: var(--gray-text); margin: 0 0 0.5rem 0; font-size: 0.9rem;">Member Since</p>
+                                <p style="color: var(--primary-blue); font-size: 1.2rem; font-weight: 600; margin: 0;" id="memberSince">Today</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROFILE DETAILS -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <h3>Account Information</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                            <div>
+                                <p style="color: var(--gray-text); font-size: 0.9rem; margin: 0 0 0.5rem 0;">Full Name</p>
+                                <p style="color: var(--dark-navy); font-weight: 600; margin: 0;" id="fullName">John Doe</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--gray-text); font-size: 0.9rem; margin: 0 0 0.5rem 0;">Email</p>
+                                <p style="color: var(--dark-navy); font-weight: 600; margin: 0;" id="emailDisplay">john@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECURITY SETTINGS -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <h3>Security Settings</h3>
+                        <div style="margin-top: 1.5rem;">
+                            <div style="padding: 1rem; background-color: var(--light-bg); border-radius: 0.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="margin: 0 0 0.25rem 0; font-weight: 600;">Password</p>
+                                    <p style="margin: 0; color: var(--gray-text); font-size: 0.9rem;">Last changed 30 days ago</p>
+                                </div>
+                                <a href="forgot-password.html" class="btn btn-secondary" style="text-decoration: none;">Change</a>
+                            </div>
+                            <div style="padding: 1rem; background-color: var(--light-bg); border-radius: 0.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="margin: 0 0 0.25rem 0; font-weight: 600;">Two-Factor Authentication</p>
+                                    <p style="margin: 0; color: var(--gray-text); font-size: 0.9rem;">Not enabled</p>
+                                </div>
+                                <button class="btn btn-secondary" style="cursor: not-allowed;" disabled>Enable</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="index.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Back to Home</a>
+                        <button class="btn btn-secondary" id="logoutProfileBtn" style="flex: 1;">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Product</h4>
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="security.html">Security</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="blog.html">Blog</a>
+                <a href="careers.html">Careers</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">FAQ</a>
+                <a href="support.html">Contact</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="compliance.html">Compliance</a>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 Cyber Rescue Hub. All rights reserved. | Protecting organizations from cyber threats</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('userSession');
+            document.cookie = 'userEmail=; max-age=0; path=/';
+            window.location.href = 'login.html';
+        }
+
+        // Initialize profile page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize user menu
+            initializeUserMenu();
+
+            // Load user data from session
+            const userSession = sessionStorage.getItem('userSession');
+            if (userSession) {
+                try {
+                    const user = JSON.parse(userSession);
+                    const displayName = user.name || user.email.split('@')[0];
+                    
+                    document.getElementById('profileName').textContent = displayName;
+                    document.getElementById('profileEmail').textContent = user.email;
+                    document.getElementById('fullName').textContent = displayName;
+                    document.getElementById('emailDisplay').textContent = user.email;
+                    
+                    // Format login date
+                    if (user.loginTime) {
+                        const loginDate = new Date(user.loginTime);
+                        const now = new Date();
+                        const diffDays = Math.floor((now - loginDate) / (1000 * 60 * 60 * 24));
+                        
+                        if (diffDays === 0) {
+                            document.getElementById('memberSince').textContent = 'Today';
+                        } else if (diffDays === 1) {
+                            document.getElementById('memberSince').textContent = '1 day ago';
+                        } else {
+                            document.getElementById('memberSince').textContent = diffDays + ' days ago';
+                        }
+                    }
+                } catch (e) {
+                    console.error('Error loading user data:', e);
+                }
+            }
+
+            // Logout button
+            const logoutProfileBtn = document.getElementById('logoutProfileBtn');
+            if (logoutProfileBtn) {
+                logoutProfileBtn.addEventListener('click', logout);
+            }
+        });
+    </script>
+</body>
+</html>

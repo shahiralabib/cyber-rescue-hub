@@ -7,15 +7,47 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
     <!-- NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
             <ul>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="support.html">Support</a></li>
                 <li><a href="report_incident.html" class="nav-btn">Report Incident</a></li>
+                <li class="user-menu-container">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p class="user-email">user@example.com</p>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+                        <a href="#" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>
@@ -197,7 +229,7 @@
                         <p style="color: var(--gray-text); font-size: 0.9rem; margin: 1.5rem 0; line-height: 1.6;">
                             Available 24/7 • Average response: 2 minutes<br>Ask us anything about incident reporting and cybersecurity
                         </p>
-                        <button class="btn btn-primary" style="margin-top: 1rem;">Start Chat</button>
+                        <a href="live-chat.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Start Chat</a>
                     </div>
                 </div>
             </div>
@@ -209,15 +241,15 @@
         <div class="container">
             <div>
                 <h4>Product</h4>
-                <a href="#">Features</a>
-                <a href="#">Pricing</a>
-                <a href="#">Security</a>
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="security.html">Security</a>
             </div>
             <div>
                 <h4>Company</h4>
-                <a href="#">About Us</a>
-                <a href="#">Blog</a>
-                <a href="#">Careers</a>
+                <a href="about.html">About Us</a>
+                <a href="blog.html">Blog</a>
+                <a href="careers.html">Careers</a>
             </div>
             <div>
                 <h4>Support</h4>
@@ -227,9 +259,9 @@
             </div>
             <div>
                 <h4>Legal</h4>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Compliance</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="compliance.html">Compliance</a>
             </div>
         </div>
         <div class="footer-divider">

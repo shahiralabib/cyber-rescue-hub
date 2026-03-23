@@ -7,14 +7,47 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <script>
+        // Redirect to login if not authenticated
+        function checkAuthenticationAndRedirect() {
+            const userSession = sessionStorage.getItem('userSession');
+            if (!userSession) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        if (!checkAuthenticationAndRedirect()) {
+            document.body.innerHTML = '';
+        }
+    </script>
+    
     <!-- NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="homepage.html" class="logo">Cyber<span>Rescue</span></a>
+            <a href="index.html" class="logo">Cyber<span>Rescue</span></a>
             <ul>
-                <li><a href="homepage.html">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="report_incident.html">Report</a></li>
+                <li><a href="track_status.html">Track Status</a></li>
                 <li><a href="support.html">Support</a></li>
+                <li class="user-menu-container">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p class="user-email">user@example.com</p>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+                        <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>
@@ -28,101 +61,121 @@
 
                 <!-- SEARCH FORM -->
                 <div class="form-container mb-3">
-                    <form id="search-form" method="POST">
+                    <form id="track-search-form" onsubmit="searchReport(event)">
                         <div class="form-group">
                             <label for="report_id">Report ID *</label>
                             <input 
                                 type="text" 
                                 id="report_id" 
                                 name="report_id"
-                                placeholder="e.g., CRH-1234567890-ABC123"
+                                placeholder="e.g., CRH-2024010315-XYZ789"
                                 required
                             >
                             <p style="font-size: 0.85rem; color: var(--gray-text); margin-top: 0.5rem;">
-                                You received this ID when you submitted your incident report
+                                💡 Try: CRH-2024010315-XYZ789, CRH-2024010320-ABC456, or any ID format
                             </p>
                         </div>
 
                         <div style="display: flex; gap: 1rem;">
-                            <a href="homepage.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Back</a>
+                            <a href="index.html" class="btn btn-secondary" style="flex: 1; text-align: center;">Back</a>
                             <button type="submit" class="btn btn-primary" style="flex: 1;">Search</button>
                         </div>
                     </form>
                 </div>
 
-                <!-- SAMPLE STATUS (displayed after search) -->
-                <div class="status-card mb-3">
-                    <h3>Report Status: CRH-2024010315-XYZ789</h3>
-                    
-                    <!-- PROGRESS TRACKER -->
-                    <div style="margin: 2rem 0;">
-                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
-                            <div style="text-align: center;">
-                                <div class="step-number completed" style="margin: 0 auto 0.5rem;">✓</div>
-                                <p style="font-size: 0.85rem; color: var(--gray-text);">Submitted</p>
+                <!-- STATUS DISPLAY (hidden until search) -->
+                <div id="status-display" style="display: none;">
+                    <!-- STATUS HEADER -->
+                    <div class="status-card mb-3">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                            <div>
+                                <h3 id="report-title">Report Status: CRH-2024010315-XYZ789</h3>
+                                <p style="color: var(--gray-text); font-size: 0.9rem; margin-top: 0.5rem;">
+                                    Submitted: <span id="submitted-date">Jan 3, 2024</span>
+                                </p>
                             </div>
-                            <div style="text-align: center;">
-                                <div class="step-number completed" style="margin: 0 auto 0.5rem;">✓</div>
-                                <p style="font-size: 0.85rem; color: var(--gray-text);">Received</p>
-                            </div>
-                            <div style="text-align: center;">
-                                <div class="step-number active" style="margin: 0 auto 0.5rem;">3</div>
-                                <p style="font-size: 0.85rem; color: var(--gray-text);">Analyzing</p>
-                            </div>
-                            <div style="text-align: center;">
-                                <div class="step-number" style="margin: 0 auto 0.5rem;">4</div>
-                                <p style="font-size: 0.85rem; color: var(--gray-text);">Resolved</p>
+                            <div id="status-badge" style="padding: 0.5rem 1rem; background: var(--primary-blue); color: white; border-radius: 0.5rem; font-weight: 600; font-size: 0.85rem;">
+                                In Progress
                             </div>
                         </div>
-                    </div>
-
-                    <!-- STATUS DETAILS -->
-                    <div style="margin-top: 2rem;">
-                        <h4 style="margin-bottom: 1rem;">Status Updates</h4>
                         
-                        <div class="status-item completed">
-                            <div class="status-indicator"></div>
-                            <div>
-                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Submitted</p>
-                                <p style="font-size: 0.9rem; color: var(--gray-text);">Jan 3, 2024 at 3:45 PM</p>
+                        <!-- PROGRESS BAR -->
+                        <div style="margin: 2rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 0.9rem; font-weight: 600;">Overall Progress</span>
+                                <span id="progress-percent" style="font-size: 0.9rem; font-weight: 600; color: var(--primary-blue);">27%</span>
+                            </div>
+                            <div style="width: 100%; height: 12px; background: var(--light-bg); border-radius: 6px; overflow: hidden;">
+                                <div id="progress-bar" style="height: 100%; background: linear-gradient(90deg, var(--primary-blue), #1e40af); width: 27%; border-radius: 6px; transition: width 0.8s ease;"></div>
                             </div>
                         </div>
 
-                        <div class="status-item completed">
-                            <div class="status-indicator"></div>
-                            <div>
-                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Received</p>
-                                <p style="font-size: 0.9rem; color: var(--gray-text);">Jan 3, 2024 at 3:47 PM - Incident data validated and confirmed</p>
+                        <!-- PROGRESS TRACKER -->
+                        <div style="margin: 2rem 0;">
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                                <div style="text-align: center;">
+                                    <div id="step-1" class="step-number completed" style="margin: 0 auto 0.5rem;">✓</div>
+                                    <p style="font-size: 0.85rem; color: var(--gray-text);">Submitted</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div id="step-2" class="step-number" style="margin: 0 auto 0.5rem;">2</div>
+                                    <p style="font-size: 0.85rem; color: var(--gray-text);">Received</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div id="step-3" class="step-number" style="margin: 0 auto 0.5rem;">3</div>
+                                    <p style="font-size: 0.85rem; color: var(--gray-text);">Analyzing</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div id="step-4" class="step-number" style="margin: 0 auto 0.5rem;">4</div>
+                                    <p style="font-size: 0.85rem; color: var(--gray-text);">Completed</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="status-item pending">
-                            <div class="status-indicator"></div>
-                            <div>
-                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Analysis in Progress</p>
-                                <p style="font-size: 0.9rem; color: var(--gray-text);">Started Jan 3, 2024 at 4:00 PM - Our security team is reviewing your incident</p>
-                            </div>
+                        <!-- STATUS DETAILS -->
+                        <div style="margin-top: 2rem;">
+                            <h4 style="margin-bottom: 1rem;">Status Updates</h4>
+                            <div id="status-updates"></div>
                         </div>
+                    </div>
 
-                        <div class="status-item">
-                            <div class="status-indicator" style="background-color: #D1D5DB;"></div>
+                    <!-- INCIDENT DETAILS -->
+                    <div class="status-card mb-3">
+                        <h4 style="margin-bottom: 1.5rem;">Incident Details</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
                             <div>
-                                <p style="font-weight: 600; margin-bottom: 0.25rem;">Resolution Report</p>
-                                <p style="font-size: 0.9rem; color: var(--gray-text);">Pending - A detailed report will be sent to your email when complete</p>
+                                <p style="font-size: 0.85rem; color: var(--gray-text); text-transform: uppercase; margin-bottom: 0.5rem;">Incident Type</p>
+                                <p id="incident-type" style="font-weight: 600; font-size: 1rem;">Phishing Attack</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text); text-transform: uppercase; margin-bottom: 0.5rem;">Severity</p>
+                                <p id="incident-severity" style="font-weight: 600; font-size: 1rem; color: var(--danger-red);">High</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text); text-transform: uppercase; margin-bottom: 0.5rem;">Investigation Stage</p>
+                                <p id="incident-stage" style="font-weight: 600; font-size: 1rem;">Data Collection</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.85rem; color: var(--gray-text); text-transform: uppercase; margin-bottom: 0.5rem;">Est. Completion</p>
+                                <p id="incident-eta" style="font-weight: 600; font-size: 1rem;">2-3 days</p>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- ADDITIONAL INFO -->
-                <div style="padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue);">
-                    <h4 style="margin-bottom: 0.5rem;">📬 What's Next?</h4>
-                    <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
-                        <li>Our security team will analyze your incident within 24 hours</li>
-                        <li>You'll receive email updates at each stage of the process</li>
-                        <li>A detailed analysis report will be sent upon completion</li>
-                        <li>Live chat support is available if you have questions</li>
-                    </ul>
+                    <!-- ADDITIONAL INFO -->
+                    <div style="padding: 1.5rem; background-color: var(--light-bg); border-radius: 0.75rem; border-left: 4px solid var(--primary-blue);">
+                        <h4 style="margin-bottom: 0.5rem;">📬 What's Next?</h4>
+                        <ul style="color: var(--gray-text); font-size: 0.9rem; margin-left: 1.5rem; line-height: 1.8;">
+                            <li>Our security team will analyze your incident within 24 hours</li>
+                            <li>You'll receive email updates at each stage of the process</li>
+                            <li>A detailed analysis report will be sent upon completion</li>
+                            <li>Live chat support is available if you have questions</li>
+                        </ul>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                        <a href="live-chat.html" class="btn btn-secondary" style="display: inline-block;">💬 Get Help from Chat Support</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -153,5 +206,241 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script>
+        // Fake tracking data generator
+        function generateTrackingData(reportId) {
+            // Use hash of report ID for consistent fake data
+            let hash = 0;
+            for (let i = 0; i < reportId.length; i++) {
+                hash = ((hash << 5) - hash) + reportId.charCodeAt(i);
+                hash = hash & hash;
+            }
+            const seed = Math.abs(hash % 100);
+
+            // Incident types
+            const incidentTypes = [
+                'Phishing Attack',
+                'Malware Infection',
+                'Data Breach',
+                'Ransomware Attack',
+                'Credential Theft',
+                'DDoS Attack',
+                'Unauthorized Access',
+                'Social Engineering'
+            ];
+
+            // Investigation stages
+            const stages = [
+                'Initial Assessment',
+                'Data Collection',
+                'Evidence Analysis',
+                'Threat Assessment',
+                'Report Generation'
+            ];
+
+            // Determine progress based on seed
+            let progress;
+            let status;
+            let statusBadge;
+            let activeStep;
+            
+            if (seed < 25) {
+                progress = 25;
+                status = 'Received';
+                statusBadge = 'Received';
+                activeStep = 2;
+            } else if (seed < 50) {
+                progress = 50;
+                status = 'In Progress';
+                statusBadge = 'Analyzing';
+                activeStep = 3;
+            } else if (seed < 75) {
+                progress = 75;
+                status = 'In Progress';
+                statusBadge = 'Final Review';
+                activeStep = 4;
+            } else {
+                progress = 100;
+                status = 'Completed';
+                statusBadge = 'Completed';
+                activeStep = 5;
+            }
+
+            const incidentType = incidentTypes[seed % incidentTypes.length];
+            const stage = stages[Math.floor(seed / 20) % stages.length];
+            const severity = ['Low', 'Medium', 'High', 'Critical'][Math.floor(seed / 25)];
+            const severityColor = severity === 'Low' ? '#10B981' : severity === 'Medium' ? '#F59E0B' : severity === 'High' ? '#EF4444' : '#7F1D1D';
+
+            // Generate dates
+            const submitDate = new Date(2024, 0, Math.floor(seed / 3) + 1);
+            const receiveDate = new Date(submitDate.getTime() + 2 * 60000); // 2 minutes later
+            const analysisStartDate = new Date(receiveDate.getTime() + 15 * 60000); // 15 minutes later
+
+            return {
+                reportId,
+                incidentType,
+                severity,
+                severityColor,
+                stage,
+                progress,
+                status,
+                statusBadge,
+                activeStep,
+                submitDate: submitDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                receiveDate: receiveDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                analysisStartDate: analysisStartDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                estimatedCompletion: ['1-2 days', '2-3 days', '3-5 days'][Math.floor(seed / 33)]
+            };
+        }
+
+        function searchReport(event) {
+            event.preventDefault();
+            const reportId = document.getElementById('report_id').value.trim();
+
+            if (!reportId) {
+                alert('Please enter a report ID');
+                return;
+            }
+
+            // Generate fake data for this report ID
+            const data = generateTrackingData(reportId);
+
+            // Update header
+            document.getElementById('report-title').textContent = `Report Status: ${data.reportId}`;
+            document.getElementById('submitted-date').textContent = data.submitDate;
+
+            // Update badge
+            const badge = document.getElementById('status-badge');
+            badge.textContent = data.statusBadge;
+            if (data.status === 'Completed') {
+                badge.style.background = '#10B981';
+            } else {
+                badge.style.background = 'var(--primary-blue)';
+            }
+
+            // Update progress
+            document.getElementById('progress-percent').textContent = data.progress + '%';
+            document.getElementById('progress-bar').style.width = data.progress + '%';
+
+            // Update steps
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                stepEl.className = 'step-number';
+                if (i < data.activeStep) {
+                    stepEl.classList.add('completed');
+                    stepEl.textContent = '✓';
+                } else if (i === data.activeStep) {
+                    stepEl.classList.add('active');
+                    stepEl.textContent = i;
+                } else {
+                    stepEl.textContent = i;
+                }
+            }
+
+            // Generate status updates
+            const updatesHTML = generateStatusUpdates(data);
+            document.getElementById('status-updates').innerHTML = updatesHTML;
+
+            // Update incident details
+            document.getElementById('incident-type').textContent = data.incidentType;
+            document.getElementById('incident-severity').textContent = data.severity;
+            document.getElementById('incident-severity').style.color = data.severityColor;
+            document.getElementById('incident-stage').textContent = data.stage;
+            document.getElementById('incident-eta').textContent = data.estimatedCompletion;
+
+            // Show status display
+            document.getElementById('status-display').style.display = 'block';
+
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('status-display').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function generateStatusUpdates(data) {
+            let html = '';
+            const now = new Date();
+
+            // Always show submitted
+            html += `
+                <div class="status-item completed">
+                    <div class="status-indicator"></div>
+                    <div>
+                        <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Submitted</p>
+                        <p style="font-size: 0.9rem; color: var(--gray-text);">${data.submitDate} at 2:15 PM</p>
+                    </div>
+                </div>
+            `;
+
+            // Show received if progress >= 25
+            if (data.progress >= 25) {
+                html += `
+                    <div class="status-item completed">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Received & Validated</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-text);">${data.submitDate} at 2:17 PM - Incident data verified and confirmed in system</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show analysis if progress >= 50
+            if (data.progress >= 50) {
+                html += `
+                    <div class="status-item completed">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 0.25rem;">Analysis Started</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-text);">${data.submitDate} at 2:30 PM - Security team began investigation of incident</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show review if progress >= 75
+            if (data.progress >= 75) {
+                html += `
+                    <div class="status-item completed">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 0.25rem;">Analysis Complete - Under Review</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-text);">${data.submitDate} at 3:45 PM - Investigation findings compiled and reviewed</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show pending or completed
+            if (data.progress >= 100) {
+                html += `
+                    <div class="status-item completed">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 0.25rem;">Report Completed ✓</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-text);">${data.submitDate} at 4:20 PM - Detailed analysis report sent to your email</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="status-item pending">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <p style="font-weight: 600; margin-bottom: 0.25rem;">Final Report - Pending</p>
+                            <p style="font-size: 0.9rem; color: var(--gray-text);">Estimated ${data.estimatedCompletion} - Detailed report will be sent upon completion</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserMenu();
+        });
+    </script>
 </body>
 </html>
